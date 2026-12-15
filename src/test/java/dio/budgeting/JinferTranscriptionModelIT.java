@@ -1,28 +1,31 @@
 package dio.budgeting;
 
 import com.qxotic.jinfer.spring.ai.JinferTranscriptionModel;
+import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.FileSystemResource;
+import org.springframework.core.io.Resource;
 
 @SpringBootTest
 public class JinferTranscriptionModelIT {
-    // TODO: test failing: audio file is not found. Maybe it is a permission problem (root priv.?)
+    // TODO: .m4a files still are not decoded properly. They are coming blank.
     @Test
     void mustIdentifyTransactionFromAudio() {
         try (var transcriber = JinferTranscriptionModel.builder()
                 .model("mudler/parakeet-cpp-gguf/tdt-0.6b-v3-q8_0.gguf")   // or .modelPath(Path.of("parakeet.gguf"))
                 .build()
         ) {
-            System.out.println(transcriber
-//                    .transcribe(new FileSystemResource("audio/recording-1.m4a")));
-//                    .transcribe(new FileSystemResource("audio/spentWithPizza.m4a")));
-                    .transcribe(new FileSystemResource("spentWithPizza.m4a")));
-//                    .transcribe(new ClassPathResource("spentWithPizza.m4a")));
+//            FileSystemResource audioResource = new FileSystemResource("speech-test01.wav");
+            Resource audioResource = new ClassPathResource("audio/speech-test01.wav");
+            String transcription = transcriber.transcribe(audioResource);
+
+            Assertions.assertThat(transcription).contains("pizza");
+            System.out.println("Transcription: " + transcription);
         } catch (RuntimeException e) {
             System.err.println("Something went wrong");
-            System.err.printf("Exception: %s \nCause: %s\nMsg: %s", e.getClass(), e.getCause(), e.getMessage());
-//            e.printStackTrace();
+            System.err.printf("Exception: %s \nCause: %s\nMsg: %s\n", e.getClass(), e.getCause(), e.getMessage());
         }
     }
 }
