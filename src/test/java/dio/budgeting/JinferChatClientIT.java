@@ -10,8 +10,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 public class JinferChatClientIT {
 
     @Test
-    void mustExecuteSumWhenPrompted() {
-//        var chatClient = ChatClient.builder(chatModel).defaultSystem("You are a budgeting assistant").build();
+    void executeSumWhenPrompted() {
         var chatClient = ChatClient
                 .builder(JinferChatModel.builder().model("unsloth/gemma-4-E2B-it-GGUF:Q8_0").build())
                 .defaultSystem("You are a budgeting assistant")

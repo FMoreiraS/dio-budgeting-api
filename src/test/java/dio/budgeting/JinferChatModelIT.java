@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 public class JinferChatModelIT {
 
     @Test
-    void answerPrompt() {
+    void generateExampleOfExpenseRecord() {
         var chatModel = JinferChatModel.builder()
                 .model("unsloth/gemma-4-E2B-it-GGUF:Q8_0")
                 .build();
